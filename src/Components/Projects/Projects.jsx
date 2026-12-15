@@ -10,6 +10,7 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  Volume2,
   X,
 } from "lucide-react";
 import { projects } from "../../data/portfolioData";
@@ -44,8 +45,7 @@ const buildCleanEmbedUrl = (youtubeId, { muted = false, loopSingle = false } = {
   return `https://www.youtube-nocookie.com/embed/${youtubeId}?${params.toString()}`;
 };
 
-const ProjectCard = ({ project, onSelect }) => {
-  const [isHovered, setIsHovered] = useState(false);
+const ProjectCard = ({ project, isPreviewActive, onHoverStart, onHoverEnd, onSelect }) => {
   const [thumbSrc, setThumbSrc] = useState(() => getFallbackThumbnail(project));
   const [thumbMissing, setThumbMissing] = useState(
     () => !getFallbackThumbnail(project)
@@ -70,12 +70,12 @@ const ProjectCard = ({ project, onSelect }) => {
   };
 
   const canHoverPreview = Boolean(project?.youtubeId);
-  const showPreviewIframe = isHovered && canHoverPreview;
+  const showPreviewIframe = isPreviewActive && canHoverPreview;
 
   return (
     <article
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => canHoverPreview && onHoverStart(project.id)}
+      onMouseLeave={() => onHoverEnd(project.id)}
       onClick={() => onSelect(project)}
       className="group relative cursor-pointer overflow-hidden rounded-3xl border border-base-300/85 bg-base-200/85 shadow-sm ring-1 ring-inset ring-amber-500/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/55 hover:shadow-xl hover:shadow-amber-500/15"
     >
@@ -109,12 +109,12 @@ const ProjectCard = ({ project, onSelect }) => {
           </div>
         )}
 
-        {/* Hover Auto-Play Preview */}
+        {/* Hover Auto-Play Preview with Sound */}
         {showPreviewIframe && (
           <iframe
             key={project.id}
             src={buildCleanEmbedUrl(project.youtubeId, {
-              muted: true,
+              muted: false,
               loopSingle: true,
             })}
             title={`${project.category || "Video"} preview`}
@@ -132,7 +132,7 @@ const ProjectCard = ({ project, onSelect }) => {
           }`}
         />
 
-        {/* Top-Left Category & Live Preview Badge */}
+        {/* Top-Left Category & Live Audio Preview Badge */}
         <div className="pointer-events-none absolute left-3.5 top-3.5 z-10 flex items-center gap-2">
           {project.category && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-sm">
@@ -143,8 +143,8 @@ const ProjectCard = ({ project, onSelect }) => {
 
           {showPreviewIframe && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-              <span>Preview</span>
+              <Volume2 size={12} className="animate-pulse" />
+              <span>Sound On</span>
             </span>
           )}
         </div>
@@ -175,6 +175,7 @@ const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortOrder, setSortOrder] = useState("oldest");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [activeHoverId, setActiveHoverId] = useState(null);
   const [activeVideo, setActiveVideo] = useState(null);
   const [replayNonce, setReplayNonce] = useState(0);
 
@@ -204,19 +205,32 @@ const Projects = () => {
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
     setVisibleCount(INITIAL_VISIBLE_COUNT);
+    setActiveHoverId(null);
   };
 
   const handleSortChange = (order) => {
     setSortOrder(order);
     setVisibleCount(INITIAL_VISIBLE_COUNT);
+    setActiveHoverId(null);
   };
 
   const handleShowLess = () => {
     setVisibleCount(INITIAL_VISIBLE_COUNT);
+    setActiveHoverId(null);
     const sectionEl = document.getElementById("projects");
     if (sectionEl) {
       sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  };
+
+  const handleHoverStart = (id) => {
+    if (!activeVideo) {
+      setActiveHoverId(id);
+    }
+  };
+
+  const handleHoverEnd = (id) => {
+    setActiveHoverId((current) => (current === id ? null : current));
   };
 
   const activeIndex = activeVideo
@@ -228,6 +242,7 @@ const Projects = () => {
     activeIndex !== -1 && activeIndex < orderedProjects.length - 1;
 
   const handleSelectVideo = (project) => {
+    setActiveHoverId(null);
     setReplayNonce((n) => n + 1);
     setActiveVideo(project);
   };
@@ -355,6 +370,9 @@ const Projects = () => {
                 <ProjectCard
                   key={project.id}
                   project={project}
+                  isPreviewActive={activeHoverId === project.id}
+                  onHoverStart={handleHoverStart}
+                  onHoverEnd={handleHoverEnd}
                   onSelect={handleSelectVideo}
                 />
               ))}
