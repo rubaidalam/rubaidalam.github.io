@@ -5,6 +5,7 @@ import { editorInfo } from "../../data/portfolioData";
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
   { href: "#skills", label: "Skills" },
   { href: "#career", label: "Career" },
   { href: "#projects", label: "Projects" },

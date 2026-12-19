@@ -5,13 +5,11 @@ export const editorInfo = {
   name: "Rubaid Alam",
   role: "Video Editor",
   tagline:
-    "I cut raw footage into sharp, engaging edits for YouTube channels, ad campaigns, and short-form creators.",
-  education:
-    "studying B.Sc. in Computer Science and Engineering (CSE) at International Islamic University Chittagong (IIUC)",
+    "I turn ideas into engaging visual experiences.",
 
     // for contact section
-  whatsappNumber: "880 1614-840246",
-  email: "rubaid.editor@gmail.com",
+  whatsappNumber: "01614840246",
+  email: "rubaidalam48@gmail.com",
   location: "Chattogram, Bangladesh",
 
   // for cv download
@@ -22,38 +20,33 @@ export const editorInfo = {
     instagram: "https://instagram.com",
     linkedin: "https://linkedin.com",
   },
-  stats: [
-    { label: "Videos Edited", value: "180+" },
-    { label: "Clients Worked With", value: "45+" },
-    { label: "Editing Experience", value: "3.5+ Yrs" },
-  ],
 };
 
-export const skills = [
-  // Video & Motion
-  {
-    name: "Adobe Premiere Pro",
-    category: "Video & Motion",
-    icon: "/assets/Premiere-Pro.jpg",
-  },
-  {
-    name: "After Effects",
-    category: "Video & Motion",
-    icon: "/assets/after-effects.jpg",
-  },
-  {
-    name: "CapCut",
-    category: "Video & Motion",
-    icon: "/assets/capcut.png",
-  },
+// export const skills = [
+//   // Video & Motion
+//   {
+//     name: "Adobe Premiere Pro",
+//     category: "Video & Motion",
+//     icon: "/assets/Premiere-Pro.jpg",
+//   },
+//   {
+//     name: "After Effects",
+//     category: "Video & Motion",
+//     icon: "/assets/after-effects.jpg",
+//   },
+//   {
+//     name: "CapCut",
+//     category: "Video & Motion",
+//     icon: "/assets/capcut.png",
+//   },
 
-  // Design
-  {
-    name: "Canva",
-    category: "Design",
-    icon: "/assets/canva.webp",
-  },
-];
+//   // Design
+//   {
+//     name: "Canva",
+//     category: "Design",
+//     icon: "/assets/canva.webp",
+//   },
+// ];
 
 export const careerTimeline = [
   {
@@ -160,29 +153,29 @@ export const projects = [
   
 ];
 
+const assetUrl = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export const testimonials = [
   {
     name: "Alex Carter",
     role: "YouTuber (450K+ Subscribers)",
     quote:
       "Rubaid tightened my pacing and added clean motion callouts without overdoing effects. Average watch time went right up.",
+    feedbackImage: assetUrl("assets/review/1st-review.jpeg"),
   },
   {
     name: "Tanvir Ahmed",
     role: "Founder, Nexa Digital",
     quote:
       "Reliable deadlines and sharp ad cuts. We got three variations for testing and our paid campaign click-through improved.",
+    feedbackImage: assetUrl("assets/review/2nd-review.jpeg"),
   },
   {
     name: "Sarah Jenkins",
     role: "Podcast Host & Coach",
     quote:
       "He pulls the strongest moments out of long episodes and turns them into crisp vertical clips every week.",
-  },
-  {
-    name: "Sarah Jenkins",
-    role: "Podcast Host & Coach",
-    quote:
-      "He pulls the strongest moments out of long episodes and turns them into crisp vertical clips every week.",
+    feedbackImage: assetUrl("assets/review/3rd-review.jpeg"),
   },
 ];

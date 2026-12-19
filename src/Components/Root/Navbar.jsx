@@ -5,6 +5,7 @@ import {
   Code2,
   FolderKanban,
   Home,
+  Layers,
   Mail,
   MapPin,
   Menu,
@@ -19,6 +20,7 @@ import ThemeToggle from "./ThemeToggle";
 const NAV_ITEMS = [
   { id: "home", label: "HOME", icon: Home },
   { id: "about", label: "ABOUT", icon: User },
+  { id: "services", label: "SERVICES", icon: Layers },
   { id: "skills", label: "SKILLS", icon: Code2 },
   { id: "career", label: "CAREER", icon: Briefcase },
   { id: "projects", label: "PROJECTS", icon: FolderKanban },
@@ -173,7 +175,7 @@ const Navbar = () => {
                     <a
                       href={`#${item.id}`}
                       onClick={() => handleNavClick(item.id)}
-                      className={`inline-flex items-center justify-center rounded-full px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-wider transition-all duration-200 ${
+                      className={`inline-flex items-center justify-center rounded-full px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider transition-all duration-200 xl:px-3 xl:text-[10.5px] ${
                         isActive
                           ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/30"
                           : "text-base-content/65 hover:bg-base-100/80 hover:text-base-content"
