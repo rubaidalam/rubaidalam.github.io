@@ -8,7 +8,7 @@ export const editorInfo = {
     "I turn ideas into engaging visual experiences.",
 
     // for contact section
-  whatsappNumber: "01614840246",
+  whatsappNumber: "8801614840246",
   email: "rubaidalam48@gmail.com",
   location: "Chattogram, Bangladesh",
 
@@ -91,8 +91,8 @@ export const projects = [
     //duration: "14:20",
     //views: "1.2M Views",
     thumbnail:
-      "https://i.ytimg.com/vi/WUB2pSkwN2M/hqdefault.jpg",
-    youtubeId: "WUB2pSkwN2M",
+      "https://i.ytimg.com/vi/ICA0FzFn1eE/hqdefault.jpg",
+    youtubeId: "ICA0FzFn1eE",
     //tools: ["Premiere Pro", "After Effects"],
   },
   {
