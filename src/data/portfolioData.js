@@ -17,7 +17,7 @@ export const editorInfo = {
 
   socials: {
     facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
+    instagram: "https://www.instagram.com/rubai.alam.2?dmpr=YzM3YXFtZWhpcnVk",
     linkedin: "https://linkedin.com",
   },
 };
@@ -86,71 +86,112 @@ export const careerTimeline = [
 export const projects = [
   {
     id: 1,
-    title: "Video Editor Showreel",
-    category: "Commercial",
-    //duration: "14:20",
-    //views: "1.2M Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/ICA0FzFn1eE/hqdefault.jpg",
-    youtubeId: "ICA0FzFn1eE",
-    //tools: ["Premiere Pro", "After Effects"],
+    title: "Cinematic Cut",
+    category: "Cinematic",
+    thumbnail: "https://i.ytimg.com/vi/SZYfAauiZvM/hqdefault.jpg",
+    youtubeId: "SZYfAauiZvM",
   },
   {
     id: 2,
-    title: "Motion The Agency Sizzle Reel - Summer 2026",
-    category: "Reels",
-    //duration: "0:58",
-    //views: "850K Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/Bmr_1de_pvA/hqdefault.jpg",
-    youtubeId: "Bmr_1de_pvA",
-    //tools: ["After Effects", "CapCut Pro"],
+    title: "Podcast Edit",
+    category: "Podcast",
+    thumbnail: "https://i.ytimg.com/vi/lFtrR2Ab9Qo/hqdefault.jpg",
+    youtubeId: "lFtrR2Ab9Qo",
   },
   {
     id: 3,
-    title: "Sneaker Launch Commercial",
-    category: "Commercial",
-    //duration: "0:45",
-    //views: "420K Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/louVIwzmXr4/hqdefault.jpg",
-    youtubeId: "louVIwzmXr4",
-    //tools: ["DaVinci Resolve", "Premiere Pro"],
+    title: "SaaS Promo 01",
+    category: "SaaS",
+    thumbnail: "https://i.ytimg.com/vi/nAt2Br566t0/hqdefault.jpg",
+    youtubeId: "nAt2Br566t0",
   },
   {
     id: 4,
-    title: "Coastal Grade - Cox's Bazar",
-    category: "Color Grading",
-    //duration: "03:15",
-    //views: "310K Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/pSJwUis5jc8/hqdefault.jpg",
-    youtubeId: "pSJwUis5jc8",
-    //tools: ["DaVinci Resolve", "Audition"],
+    title: "SaaS Promo 02",
+    category: "SaaS",
+    thumbnail: "https://i.ytimg.com/vi/E98t57-XHPk/hqdefault.jpg",
+    youtubeId: "E98t57-XHPk",
   },
   {
     id: 5,
-    title: "Showeel 2025 | Buff Motion",
-    category: "Commercial",
-    //duration: "0:30",
-    //views: "610K Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/gQldOO6KiU8/hqdefault.jpg",
-    youtubeId: "gQldOO6KiU8",
-    //tools: ["Premiere Pro", "After Effects"],
+    title: "SaaS Promo 03",
+    category: "SaaS",
+    thumbnail: "https://i.ytimg.com/vi/pJI7-jwABAo/hqdefault.jpg",
+    youtubeId: "pJI7-jwABAo",
   },
   {
     id: 6,
-    title: "SHOWREEL GRAPHIC DESIGN - STUDIOCONTRECOURANT",
-    category: "Commercial",
-    //duration: "0:30",
-    //views: "610K Views",
-    thumbnail:
-      "https://i.ytimg.com/vi/W6ZDTqE6jWU/hqdefault.jpg",
-    youtubeId: "W6ZDTqE6jWU",
-    //tools: ["Premiere Pro", "After Effects"],
+    title: "SaaS Promo 04",
+    category: "SaaS",
+    thumbnail: "https://i.ytimg.com/vi/6pESsxk1ybA/hqdefault.jpg",
+    youtubeId: "6pESsxk1ybA",
   },
-  
+  {
+    id: 7,
+    title: "SaaS Promo 05",
+    category: "SaaS",
+    thumbnail: "https://i.ytimg.com/vi/29a_UH_N8oY/hqdefault.jpg",
+    youtubeId: "29a_UH_N8oY",
+  },
+  {
+    id: 8,
+    title: "Talking Head 01",
+    category: "Talking Head",
+    thumbnail: "https://i.ytimg.com/vi/UIE3vLhAYWo/hqdefault.jpg",
+    youtubeId: "UIE3vLhAYWo",
+  },
+  {
+    id: 9,
+    title: "Talking Head 02",
+    category: "Talking Head",
+    thumbnail: "https://i.ytimg.com/vi/sLsuBkX9O60/hqdefault.jpg",
+    youtubeId: "sLsuBkX9O60",
+  },
+  {
+    id: 10,
+    title: "Shortform Content",
+    category: "Shortform",
+    thumbnail: "https://i.ytimg.com/vi/r8wttwA_zgI/hqdefault.jpg",
+    youtubeId: "r8wttwA_zgI",
+  },
+  {
+    id: 11,
+    title: "Motion Graphics Short",
+    category: "Motion Graphics",
+    thumbnail: "https://i.ytimg.com/vi/ASbHbLX_p6w/hqdefault.jpg",
+    youtubeId: "ASbHbLX_p6w",
+  },
+];
+
+export const mographProjects = [
+  {
+    id: "mg-1",
+    title: "MoGraph Piece 01",
+    category: "MoGraph",
+    thumbnail: "https://i.ytimg.com/vi/iYF3AFNRovA/hqdefault.jpg",
+    youtubeId: "iYF3AFNRovA",
+  },
+  {
+    id: "mg-2",
+    title: "MoGraph Piece 02",
+    category: "MoGraph",
+    thumbnail: "https://i.ytimg.com/vi/oJ4mZuVgiSg/hqdefault.jpg",
+    youtubeId: "oJ4mZuVgiSg",
+  },
+  {
+    id: "mg-3",
+    title: "MoGraph Piece 03",
+    category: "MoGraph",
+    thumbnail: "https://i.ytimg.com/vi/2Ds_2BtZPq8/hqdefault.jpg",
+    youtubeId: "2Ds_2BtZPq8",
+  },
+  {
+    id: "mg-4",
+    title: "MoGraph Piece 04",
+    category: "MoGraph",
+    thumbnail: "https://i.ytimg.com/vi/VfItDgESTsY/hqdefault.jpg",
+    youtubeId: "VfItDgESTsY",
+  },
 ];
 
 const assetUrl = (path) =>

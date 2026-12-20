@@ -23,7 +23,7 @@ const AboutMe = () => {
     },
     {
       label: "Instagram",
-      href: editorInfo?.socials?.instagram || "https://instagram.com",
+      href: editorInfo?.socials?.instagram || "https://www.instagram.com/rubai.alam.2?dmpr=YzM3YXFtZWhpcnVk",
       icon: Instagram,
     },
     {

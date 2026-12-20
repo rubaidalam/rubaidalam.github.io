@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ChevronUp,
   Film,
+  Layers,
   Play,
   Plus,
   RotateCcw,
@@ -13,7 +14,7 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { projects } from "../../data/portfolioData";
+import { mographProjects, projects } from "../../data/portfolioData";
 
 const INITIAL_VISIBLE_COUNT = 4;
 
@@ -176,16 +177,17 @@ const Projects = () => {
   const [sortOrder, setSortOrder] = useState("oldest");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [activeHoverId, setActiveHoverId] = useState(null);
-  const [activeVideo, setActiveVideo] = useState(null);
+  const [modalState, setModalState] = useState({ list: null, video: null });
   const [replayNonce, setReplayNonce] = useState(0);
 
   const categories = [
     "All",
-    "Commercial",
-    "Reels",
-    "YouTube",
-    "Color Grading",
-    "Instagram Edit",
+    "Cinematic",
+    "Podcast",
+    "SaaS",
+    "Talking Head",
+    "Shortform",
+    "Motion Graphics",
   ];
 
   const orderedProjects = useMemo(() => {
@@ -197,10 +199,18 @@ const Projects = () => {
     return sortOrder === "newest" ? baseList.reverse() : baseList;
   }, [selectedCategory, sortOrder]);
 
+  const orderedMograph = useMemo(
+    () => (sortOrder === "newest" ? [...mographProjects].reverse() : mographProjects),
+    [sortOrder]
+  );
+
   const visibleProjects = orderedProjects.slice(0, visibleCount);
   const hasMoreProjects = visibleCount < orderedProjects.length;
   const canShowLess = visibleCount > INITIAL_VISIBLE_COUNT;
   const remainingCount = Math.max(orderedProjects.length - visibleCount, 0);
+
+  const activeVideo = modalState.video;
+  const activeList = modalState.list || orderedProjects;
 
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
@@ -234,30 +244,39 @@ const Projects = () => {
   };
 
   const activeIndex = activeVideo
-    ? orderedProjects.findIndex((p) => p.id === activeVideo.id)
+    ? activeList.findIndex((p) => p.id === activeVideo.id)
     : -1;
 
   const hasPrev = activeIndex > 0;
-  const hasNext =
-    activeIndex !== -1 && activeIndex < orderedProjects.length - 1;
+  const hasNext = activeIndex !== -1 && activeIndex < activeList.length - 1;
 
-  const handleSelectVideo = (project) => {
+  const handleSelectVideo = (project, list) => {
     setActiveHoverId(null);
     setReplayNonce((n) => n + 1);
-    setActiveVideo(project);
+    setModalState({ list, video: project });
+  };
+
+  const handleCloseModal = () => {
+    setModalState({ list: null, video: null });
   };
 
   const handlePrevVideo = () => {
     if (hasPrev) {
       setReplayNonce((n) => n + 1);
-      setActiveVideo(orderedProjects[activeIndex - 1]);
+      setModalState((prev) => ({
+        ...prev,
+        video: activeList[activeIndex - 1],
+      }));
     }
   };
 
   const handleNextVideo = () => {
     if (hasNext) {
       setReplayNonce((n) => n + 1);
-      setActiveVideo(orderedProjects[activeIndex + 1]);
+      setModalState((prev) => ({
+        ...prev,
+        video: activeList[activeIndex + 1],
+      }));
     }
   };
 
@@ -273,13 +292,19 @@ const Projects = () => {
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
-        setActiveVideo(null);
+        handleCloseModal();
       } else if (e.key === "ArrowLeft" && hasPrev) {
         setReplayNonce((n) => n + 1);
-        setActiveVideo(orderedProjects[activeIndex - 1]);
+        setModalState((prev) => ({
+          ...prev,
+          video: activeList[activeIndex - 1],
+        }));
       } else if (e.key === "ArrowRight" && hasNext) {
         setReplayNonce((n) => n + 1);
-        setActiveVideo(orderedProjects[activeIndex + 1]);
+        setModalState((prev) => ({
+          ...prev,
+          video: activeList[activeIndex + 1],
+        }));
       }
     };
 
@@ -288,7 +313,7 @@ const Projects = () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeVideo, activeIndex, hasPrev, hasNext, orderedProjects]);
+  }, [activeVideo, activeIndex, hasPrev, hasNext, activeList]);
 
   return (
     <>
@@ -373,7 +398,7 @@ const Projects = () => {
                   isPreviewActive={activeHoverId === project.id}
                   onHoverStart={handleHoverStart}
                   onHoverEnd={handleHoverEnd}
-                  onSelect={handleSelectVideo}
+                  onSelect={(item) => handleSelectVideo(item, orderedProjects)}
                 />
               ))}
             </div>
@@ -413,6 +438,37 @@ const Projects = () => {
               )}
             </div>
           )}
+
+          {/* Dedicated MoGraph Vault */}
+          <div className="mt-16 rounded-3xl border border-amber-500/25 bg-base-200/65 p-5 shadow-sm ring-1 ring-inset ring-amber-500/10 backdrop-blur-md sm:p-7 lg:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
+                  <Layers size={12} className="text-amber-500" />
+                  <span>Dedicated Showcase</span>
+                </span>
+                <h3 className="mt-2.5 text-xl font-black tracking-tight text-base-content sm:text-2xl">
+                  MoGraph Vault
+                </h3>
+              </div>
+              <span className="rounded-full border border-base-300/80 bg-base-100/80 px-3 py-1 font-mono text-xs font-bold text-base-content/70">
+                {orderedMograph.length} Cuts
+              </span>
+            </div>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {orderedMograph.map((item) => (
+                <ProjectCard
+                  key={item.id}
+                  project={item}
+                  isPreviewActive={activeHoverId === item.id}
+                  onHoverStart={handleHoverStart}
+                  onHoverEnd={handleHoverEnd}
+                  onSelect={(selected) => handleSelectVideo(selected, orderedMograph)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -423,7 +479,7 @@ const Projects = () => {
           aria-modal="true"
           aria-label={activeVideo.title || activeVideo.category || "Video player"}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-5"
-          onClick={() => setActiveVideo(null)}
+          onClick={handleCloseModal}
         >
           <div
             className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-amber-500/30 bg-base-100 shadow-2xl"
@@ -437,7 +493,7 @@ const Projects = () => {
 
                 {activeIndex !== -1 && (
                   <span className="font-mono text-xs font-bold text-base-content/60">
-                    {activeIndex + 1} / {orderedProjects.length}
+                    {activeIndex + 1} / {activeList.length}
                   </span>
                 )}
               </div>
@@ -475,7 +531,7 @@ const Projects = () => {
 
                 <button
                   type="button"
-                  onClick={() => setActiveVideo(null)}
+                  onClick={handleCloseModal}
                   className="ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-base-300/80 bg-base-100 text-base-content/75 transition hover:border-amber-500/50 hover:text-amber-600"
                   aria-label="Close Video"
                 >
