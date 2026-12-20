@@ -1,4 +1,5 @@
-import iiuc from "../assets/iiuc.png";
+import iiuc from "/assets/edu/iiuc.png";
+import cuet from "/assets/edu/cuet.webp";
 
 
 export const editorInfo = {
@@ -75,11 +76,11 @@ export const careerTimeline = [
   },
   {
     type: "Education",
-    period: "2023 - 2024",
-    title: "B.Sc (Engg.) in CSE",
-    org: "International Islamic University Chittagong",
+    period: "2019 - 2021",
+    title: "Higher Secondary Certificate",
+    org: "Chittagong Engineering University School & College",
     location: "Chattogram, Bangladesh",
-    logo: "", 
+    logo: cuet, 
   },
 ];
 
