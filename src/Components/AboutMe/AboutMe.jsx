@@ -90,7 +90,7 @@ const AboutMe = () => {
 
           <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-base-content/85 sm:text-base">
             <p className="font-medium text-base-content">
-              I&apos;m Rubai, a passionate Video Editor and Motion Designer with 2
+              I&apos;m Rubaid, a passionate Video Editor and Motion Designer with 2
               years of hands-on experience.
             </p>
 
